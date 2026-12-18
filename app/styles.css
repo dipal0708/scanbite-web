@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+body {
+  background: #f5f6ed;
+  color: #172d23;
+  font-family: system-ui, sans-serif;
+}
+button,
+input,
+textarea,
+select {
+  border: 1px solid #819487;
+  border-radius: 0.55rem;
+  padding: 0.65rem;
+}
+button {
+  background: white;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+textarea,
+input,
+select {
+  background: white;
+}
+.primary {
+  background: #205942;
+  color: white;
+  border-color: #205942;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+}
