@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: scanbite-web
+    runtime: static
+    branch: dev
+    autoDeployTrigger: 'off'
+    buildCommand: corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: '24.20.0'
+      - key: SKIP_INSTALL_DEPS
+        value: 'true'
+      - key: SCANBITE_STATIC_EXPORT
+        value: 'true'
+      - key: NEXT_PUBLIC_API_URL
+        value: https://scanbite-api-n1ay.onrender.com

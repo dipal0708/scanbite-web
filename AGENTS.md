@@ -32,17 +32,21 @@ In sample mode, **Try a sample** should give 240 kcal for two servings. Test a c
 
 ## Deploy only the website
 
-Use a Node.js host. The steps below use [Render's Next.js web service](https://render.com/docs/deploy-nextjs-app) as an example. The website can use an existing compatible API.
+Use a [Render Static Site](https://render.com/docs/deploy-nextjs-app) for the browser client. Keep the API and PostgreSQL services separate. Leave `SCANBITE_STATIC_EXPORT` unset for ordinary local development and `next start`.
 
-1. Publish the tested revision of `dipal0708/scanbite-web` to the chosen branch. Connect that repository to its own Node web service with the root directory left at the repository root.
-2. Choose Node 24. Set `NEXT_PUBLIC_API_URL` to the public HTTPS API base URL, for example `https://api.example.com`. Leave off `/docs` and endpoint paths. Set this before building. [Next.js embeds public variables in the browser bundle](https://nextjs.org/docs/app/guides/environment-variables), so rebuild after any URL change. Keep credentials out of these variables.
-3. Configure the commands below and deploy the tested revision. The host supplies `PORT`. Use `/` as the health check.
+1. Publish the tested revision to the `dev` branch of `dipal0708/scanbite-web`. Use the [web blueprint](render.yaml) for first setup. For subsequent releases use Manual Deploy on the existing static site. Leave the root directory blank.
+2. Set the build variables below. [Next.js embeds public variables in the browser bundle](https://nextjs.org/docs/app/guides/environment-variables), so rebuild after changing the API URL. Keep credentials out of these variables.
+3. Configure the build command and publish directory below. Deploy the revision and confirm that Render serves the exported `out/index.html` at `/`. A static site has no start command.
 4. On first setup or a domain change, include the exact website origin in the API's `WEB_ORIGINS` and apply the API configuration. Preserve other allowed origins. For example, a website served at `https://scan.example.com/` uses `https://scan.example.com`.
 5. Open the deployed HTTPS site. Enter `120 kcal per serving` manually, submit without a barcode and calculate two servings. Expect 240 kcal. Confirm the browser contacts the intended API and check camera access on a supported browser.
 
-| Setting | Value                                                                         |
-| ------- | ----------------------------------------------------------------------------- |
-| Build   | `corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm build` |
-| Start   | `corepack pnpm start`                                                         |
+| Setting                  | Value                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| `NODE_VERSION`           | `24.20.0`                                                                     |
+| `SKIP_INSTALL_DEPS`      | `true`                                                                        |
+| `SCANBITE_STATIC_EXPORT` | `true`                                                                        |
+| `NEXT_PUBLIC_API_URL`    | `https://scanbite-api-n1ay.onrender.com`                                      |
+| Build command            | `corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm build` |
+| Publish directory        | `out`                                                                         |
 
 For a failed release, restore the previous working web deployment. If the API address was wrong, correct the environment variable and rebuild. Browser CORS failures usually warrant checking the deployed origin against `WEB_ORIGINS`.
