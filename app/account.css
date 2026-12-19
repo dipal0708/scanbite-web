@@ -1,0 +1,173 @@
+.account {
+  --accent-lime: #d4ff32;
+  --pine: #092f20;
+  --soft-line: color-mix(in srgb, currentColor 15%, transparent);
+  align-items: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.account fieldset,
+.account .stack,
+.account label,
+.account .fields > * {
+  min-width: 0;
+}
+.account .fields input,
+.account select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.account .stack {
+  align-content: start;
+}
+.account.onboarding {
+  width: min(100%, 650px);
+  margin: clamp(16px, 4vh, 46px) auto;
+  text-align: start;
+}
+.onboarding header.stack {
+  gap: 10px;
+}
+.onboarding header p:first-child {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.account .step-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 50px;
+  background: var(--soft-line);
+}
+.account .step-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #77ad3a;
+}
+.account .card > h2 {
+  font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+}
+.account .card > h2 svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.account .card p,
+.account .card details {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.account legend,
+.account summary {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.account summary {
+  cursor: pointer;
+}
+.account .account-photo {
+  background: var(--pine);
+  color: white;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 22px;
+  gap: 16px;
+}
+.account-photo > div {
+  flex: 1;
+  min-width: 130px;
+}
+.account .account-photo p {
+  color: #dce7e2;
+  margin: 3px 0 9px;
+}
+.account .account-photo h3 {
+  color: white;
+}
+.account .account-photo .avatar {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: 1.6rem;
+  background: var(--accent-lime);
+  color: var(--pine);
+}
+.account-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.account .account-photo .link {
+  color: var(--accent-lime);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.account .choice {
+  display: inline-flex;
+  position: relative;
+  cursor: pointer;
+}
+.account .choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+.account .choice span {
+  display: inline-flex;
+  gap: 5px;
+  min-height: 40px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--soft-line);
+  border-radius: 40px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.account .choice span svg {
+  display: none;
+}
+.account .choice input:checked + span {
+  background: var(--accent-lime);
+  color: var(--pine);
+}
+.account .choice input:checked + span svg {
+  display: inline-block;
+}
+.account .choice input:focus-visible + span {
+  outline: 3px solid #67ab8b;
+  outline-offset: 3px;
+}
+.account .choice:hover span {
+  border-color: currentColor;
+}
+.account .account-session {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--soft-line);
+}
+@media (max-width: 500px) {
+  .account .between {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .account .account-photo .avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 1.1rem;
+  }
+  .account .account-photo > div {
+    min-width: 88px;
+  }
+  .account .card > h2 {
+    font-size: 1.12rem;
+  }
+  .account .choice span {
+    padding: 7px 12px;
+  }
+}

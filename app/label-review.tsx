@@ -48,6 +48,16 @@ export function LabelReview({ scan, onSubmit }: LabelReviewProps) {
       {scan.pending && (
         <div className="grid gap-2 rounded bg-white p-3">
           <p className="whitespace-pre-wrap">{scan.pending}</p>
+          <button
+            type="button"
+            className="primary"
+            onClick={() => {
+              scan.setLabel(scan.label + '\n' + scan.pending);
+              scan.setPending('');
+            }}
+          >
+            Append to label
+          </button>
           <button onClick={scan.acceptPhotoText}>Use new OCR text</button>
           <button onClick={() => scan.setPending('')}>Keep edited text</button>
         </div>
@@ -57,6 +67,7 @@ export function LabelReview({ scan, onSubmit }: LabelReviewProps) {
         Package text
         <textarea
           rows={7}
+          placeholder={'Ingredients: …\nServing size: … g\nPer serving\n… kcal\nProtein … g'}
           maxLength={12000}
           value={scan.label}
           onChange={(event) => scan.setLabel(event.target.value)}
@@ -71,6 +82,10 @@ export function LabelReview({ scan, onSubmit }: LabelReviewProps) {
           <option value="vegan">Vegan</option>
         </select>
       </label>
+      <p>
+        Use a separate line for each value and include “per serving” or “per 100 g”. Check the
+        serving size and ingredients before saving.
+      </p>
       <button
         className="primary"
         disabled={scan.busy || reading || Boolean(scan.pending)}

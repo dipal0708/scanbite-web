@@ -1,1 +1,5 @@
 pnpm-lock.yaml
+
+public/ocr/
+playwright-report/
+test-results/

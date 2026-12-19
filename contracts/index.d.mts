@@ -9,6 +9,9 @@ export type Nutrition = {
 };
 export type Catalog = {
   name: string;
+  brand?: string;
+  imageUrl?: string;
+  category?: string;
   barcode?: string;
   ingredients?: string | null;
   nutrition: Nutrition[];
@@ -18,6 +21,16 @@ export type Catalog = {
 };
 export type Scan = { barcode: string; diet: Diet; label: string };
 export type Analysis = {
+  healthScore?: number;
+  assessment?: { method: string; positives: string[]; concerns: string[]; limitations: string[] };
+  ingredients?: {
+    additives: string[];
+    sweeteners: string[];
+    preservatives: string[];
+    allergens: string[];
+    vegetarian: string;
+    vegan: string;
+  };
   market: string;
   rulesVersion: string;
   diet: { fit: string; evidence: { packageIngredients?: string; catalogIngredients?: string } };
@@ -29,6 +42,8 @@ export type Analysis = {
   nutrition: Nutrition[];
 };
 export type Swap = {
+  nutrition?: Nutrition[];
+  imageUrl?: string;
   name: string;
   barcode?: string;
   from: Nutrition;

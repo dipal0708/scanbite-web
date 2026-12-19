@@ -12,7 +12,9 @@ This is the Next.js browser client. People can scan or enter a barcode, upload o
 | Review form, results and styling                  | `app/label-review.tsx`, `app/scan-results.tsx` and `app/styles.css`        |
 | Session state, API requests and OCR edit handling | `contracts/session.ts`, `contracts/client.ts` and `contracts/use-label.ts` |
 
-Keep images in the browser. Protect edits when OCR finishes and release streams and workers on close. Display the API's nutrition and diet results. Keep the shared `contracts/` files synchronized with scanbite-mobile and check API types against scanbite-app when changing request or response fields.
+Keep label OCR images in the browser. Food photo mode explicitly sends a compressed image for an estimate, and profile avatars are optional. Protect edits when OCR finishes and release streams and workers on close. Display the API's nutrition and diet results. Keep the shared `contracts/` files synchronized with scanbite-mobile and check API types against scanbite-app when changing request or response fields.
+
+The scanner is in `app/scanner.tsx`. Session refresh and account requests use `app/api.ts`. See `app/auth.tsx`, `app/account.tsx` and `app/tracking.tsx` for account and progress features. Only a separate confirmed diary action may change nutrition totals. Use the local browser test instructions in [README](README.md) before release.
 
 ## Develop and verify
 
@@ -28,7 +30,7 @@ corepack pnpm build
 corepack pnpm start
 ```
 
-In sample mode, **Try a sample** should give 240 kcal for two servings. Test a conflicting label, denied camera access, manual barcode entry and keeping edits during OCR. Verify that **Start over** clears the image.
+In development sample mode, **Scan as guest** and **Development samples** should give 240 kcal for two servings of the matching label. Test a conflicting label, denied camera access, manual barcode entry and keeping edits during OCR. Verify that **Start over** clears the image.
 
 ## Deploy only the website
 

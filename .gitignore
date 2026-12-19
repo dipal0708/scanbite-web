@@ -6,3 +6,7 @@ node_modules/
 .next/
 out/
 next-env.d.ts
+
+public/ocr/
+test-results/
+playwright-report/

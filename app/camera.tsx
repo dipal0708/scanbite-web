@@ -101,10 +101,25 @@ export function Camera({ mode, onBarcode, onPhoto, onUnavailable, onClose }: Cam
   }
 
   return (
-    <div className="space-y-2">
-      <video ref={video} muted playsInline className="max-h-64 rounded bg-black" />
-      {mode === 'photo' && <button onClick={capture}>Capture photo</button>}
-      <button onClick={onClose}>Close camera</button>
+    <div className="stack">
+      <div className="preview">
+        <video ref={video} muted playsInline />
+        <div aria-hidden="true" className="target">
+          <i />
+          <i />
+          <i />
+          <i />
+          <b />
+        </div>
+      </div>
+      {mode === 'photo' && (
+        <button className="primary" onClick={capture}>
+          Capture photo
+        </button>
+      )}
+      <button className="outline" onClick={onClose}>
+        Close camera
+      </button>
     </div>
   );
 }
